@@ -1,0 +1,32 @@
+# PURPOSE: catch "what's today's date"-style questions and answer instantly, no brain call needed
+# RECEIVES: input string from base.py
+# PASSES TO: base.py as match result or None
+# DEPENDS ON: nothing
+# VERSION: 0.0.1
+# STATUS: done
+
+from datetime import date
+
+PRIORITY = 2  # after guards, before commands/greetings — cheap and specific
+
+_DATE_SIGNALS = [
+    "today's date", "todays date", "what is today", "what's today",
+    "what day is it", "current date", "date today",
+]
+
+
+def check(input: str):
+    cleaned = input.strip().lower()
+    # only fire if this is a short, direct date question — not a long sentence
+    # that happens to contain "date" or "today" as a passing reference.
+    # genuine date questions are rarely more than 10 words.
+    if len(cleaned.split()) > 10:
+        return None
+    if any(sig in cleaned for sig in _DATE_SIGNALS):
+        today = date.today().strftime("%B %d, %Y")
+        return {
+            "matched": True,
+            "result":  f"Today is {today}.",
+            "rule":    "date_query",
+        }
+    return None

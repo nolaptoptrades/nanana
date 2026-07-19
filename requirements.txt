@@ -1,0 +1,10 @@
+# Nanana / SoS — Python dependencies
+#
+# Intentionally minimal. Most functionality uses Python stdlib only.
+# External services (Ollama, Tavily, Wikidata) are called via urllib directly.
+#
+# Runtime requirement (not pip):
+#   Ollama — https://ollama.com — must be running locally
+#   Pull the model: ollama pull qwen2.5:3b
+
+python-dotenv>=1.0.0

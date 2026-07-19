@@ -1,0 +1,31 @@
+# personal — never commit
+personality/
+logs/
+
+# python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.tmp
+
+*.jsonl
+
+# secrets
+config/secrets.py
+.env
+
+#legacy
+legacy/
+
+
+#dev scripts
+dev/
+
+#academic paper
+paper/
+
+#dev note
+TODO.md
+issues.md
